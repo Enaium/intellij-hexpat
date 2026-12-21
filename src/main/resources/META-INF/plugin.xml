@@ -1,0 +1,74 @@
+<idea-plugin>
+    <id>cn.enaium.hexpat</id>
+    <name>ImHex Pattern Language</name>
+    <vendor email="enaium@outlook.com" url="https://www.enaium.cn">Enaium</vendor>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="ImHex Pattern"
+                  language="Hexpat"
+                  implementationClass="cn.enaium.hexpat.HexpatFileType"
+                  fieldName="INSTANCE"
+                  extensions="hexpat;pat;hexinc"/>
+
+        <lang.parserDefinition language="Hexpat"
+                               implementationClass="cn.enaium.hexpat.parser.HexpatParserDefinition"/>
+        <lang.ast.factory language="Hexpat"
+                          implementationClass="cn.enaium.hexpat.ast.HexpatASTFactory"/>
+        <stubElementTypeHolder class="cn.enaium.hexpat.stub.HexpatStubTypes"/>
+        <stubIndex implementation="cn.enaium.hexpat.stub.HexpatSymbolIndex"/>
+
+        <lang.syntaxHighlighterFactory language="Hexpat"
+                                       implementationClass="cn.enaium.hexpat.highlighting.HexpatSyntaxHighlighterFactory"/>
+        <annotator language="Hexpat"
+                   implementationClass="cn.enaium.hexpat.highlighting.HexpatAnnotator"/>
+        <colorSettingsPage implementation="cn.enaium.hexpat.highlighting.HexpatColorSettingsPage"/>
+
+        <lang.findUsagesProvider language="Hexpat"
+                                 implementationClass="cn.enaium.hexpat.lang.HexpatFindUsagesProvider"/>
+        <lang.braceMatcher language="Hexpat"
+                           implementationClass="cn.enaium.hexpat.lang.HexpatBraceMatcher"/>
+        <lang.commenter language="Hexpat"
+                        implementationClass="cn.enaium.hexpat.lang.HexpatCommenter"/>
+
+        <completion.contributor language="Hexpat"
+                                implementationClass="cn.enaium.hexpat.completion.HexpatCompletionContributor"/>
+        <completion.confidence language="Hexpat"
+                              implementationClass="cn.enaium.hexpat.completion.HexpatCompletionConfidence"/>
+        <codeInsight.wordCompletionFilter language="Hexpat"
+                                          implementationClass="cn.enaium.hexpat.completion.HexpatWordCompletionFilter"/>
+        <typedHandler implementation="cn.enaium.hexpat.editor.HexpatTypedHandler"/>
+        <lang.smartEnterProcessor language="Hexpat"
+                                  implementationClass="cn.enaium.hexpat.editor.HexpatSmartEnterProcessor"/>
+        <lang.documentationProvider language="Hexpat"
+                                    implementationClass="cn.enaium.hexpat.documentation.HexpatDocumentationProvider"/>
+        <lang.formatter language="Hexpat"
+                        implementationClass="cn.enaium.hexpat.formatting.HexpatFormattingModelBuilder"/>
+        <langCodeStyleSettingsProvider implementation="cn.enaium.hexpat.formatting.HexpatCodeStyleProvider"/>
+        <lang.psiStructureViewFactory language="Hexpat"
+                                     implementationClass="cn.enaium.hexpat.structure.HexpatStructureViewFactory"/>
+        <lang.foldingBuilder language="Hexpat"
+                            implementationClass="cn.enaium.hexpat.folding.HexpatFoldingBuilder"/>
+        <applicationService serviceImplementation="cn.enaium.hexpat.settings.HexpatSettings"/>
+        <applicationConfigurable groupId="editor"
+                                  id="cn.enaium.hexpat.settings"
+                                  displayName="ImHex Pattern Language"
+                                  instance="cn.enaium.hexpat.settings.HexpatSettingsConfigurable"/>
+        <enterHandlerDelegate implementation="cn.enaium.hexpat.editor.HexpatEnterHandler"/>
+        <codeInsight.parameterInfo language="Hexpat"
+                                   implementationClass="cn.enaium.hexpat.completion.HexpatParameterInfoHandler"/>
+        <localInspection language="Hexpat"
+                         shortName="HexpatUnresolvedReference"
+                         displayName="Unresolved reference"
+                         groupName="ImHex"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="cn.enaium.hexpat.inspection.HexpatUnresolvedReferenceInspection"/>
+        <localInspection language="Hexpat"
+                         shortName="HexpatDuplicateDeclaration"
+                         displayName="Duplicate declaration"
+                         groupName="ImHex"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="cn.enaium.hexpat.inspection.HexpatDuplicateDeclarationInspection"/>
+    </extensions>
+</idea-plugin>

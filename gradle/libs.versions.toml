@@ -1,0 +1,23 @@
+[versions]
+kotlin = "2.5.0"
+intellij = "2.13.1"
+changelog = "2.5.0"
+treeSitterIntellijAdaptor = "0.1.0"
+ktreesitter = "0.27.0"
+treesitterHexpat = "1.0.0-fixed.0.1.0"
+junit = "5.11.4"
+junit4 = "4.13.2"
+junitPlatform = "1.11.4"
+
+[libraries]
+tree-sitter-intellij-adaptor = { module = "cn.enaium:tree-sitter-intellij-adaptor", version.ref = "treeSitterIntellijAdaptor" }
+ktreesitter = { module = "io.github.tree-sitter:ktreesitter-jvm", version.ref = "ktreesitter" }
+treesitter-hexpat-kmp-jvm = { module = "cn.enaium.treesitter:treesitter-languages-hexpat-kmp-jvm", version.ref = "treesitterHexpat" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatform" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+platform = { id = "org.jetbrains.intellij.platform", version.ref = "intellij" }
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
